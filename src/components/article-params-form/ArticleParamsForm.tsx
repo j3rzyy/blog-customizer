@@ -1,4 +1,4 @@
-import { Dispatch, useEffect, useRef, useState } from 'react';
+import { Dispatch, useRef, useState } from 'react';
 import { ArrowButton } from 'src/ui/arrow-button';
 import { Button } from 'src/ui/button';
 import { Text } from 'src/ui/text/Text';
@@ -15,6 +15,7 @@ import {
 } from 'src/constants/articleProps';
 import { RadioGroup } from 'src/ui/radio-group';
 import { Separator } from 'src/ui/separator';
+import { useOutsideClickClose } from 'src/components/article-params-form/hooks/useOutsideClickClose';
 
 type ArticleParamsFormProps = {
 	articleState: ArticleStateType;
@@ -38,24 +39,7 @@ export const ArticleParamsForm = (props: ArticleParamsFormProps) => {
 		props.setArticleState(formState);
 	};
 
-	useEffect(() => {
-		if (!isOpen) return;
-
-		const handleClickOutside = (event: MouseEvent) => {
-			if (
-				asideRef.current &&
-				!asideRef.current.contains(event.target as Node)
-			) {
-				setOpen(false);
-			}
-		};
-
-		document.addEventListener('mousedown', handleClickOutside);
-
-		return () => {
-			document.removeEventListener('mousedown', handleClickOutside);
-		};
-	}, [isOpen]);
+	useOutsideClickClose({ isOpen, setOpen, asideRef });
 
 	return (
 		<>
